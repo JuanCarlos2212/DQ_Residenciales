@@ -3,6 +3,7 @@ import Image from "next/image";
 import apartmentFacade from "../../public/images/departaments/dq1.png";
 import { CinematicHero } from "@/components/cinematic-hero";
 import cinematicStyles from "@/components/cinematic-hero.module.css";
+import { ContactLocation } from "@/components/contact-location";
 import { EditorialMotion } from "@/components/editorial-motion";
 import { HeaderChrome } from "@/components/header-chrome";
 import { MobileMenu } from "@/components/mobile-menu";
@@ -41,12 +42,6 @@ const photos = {
   entry: { src: "/images/cuartos/entrada_cuarto.png", caption: "Entrada de la habitación", alt: "Vista de la cama y la lámpara desde la puerta abierta" },
   desk: { src: "/images/cuartos/Escritorio.png", caption: "Detalle del escritorio", alt: "Primer plano del escritorio de madera con la silla al fondo", position: "center 65%" },
 } satisfies Record<string, GalleryPhoto>;
-
-const landmarks = [
-  "Centro de Videovigilancia de Huancayo",
-  "Nuevo Poder Judicial",
-  "Parque Túpac Amaru (a unas cuadras)",
-];
 
 function Brand() {
   return (
@@ -90,11 +85,11 @@ function Introduction() {
       <ScrollScene className="site-container section-spacing introduction">
         <div data-reveal>
           <p className="eyebrow" data-reveal-item>Sobre Don Quisho</p>
-          <h2 id="about-title" className="section-title mt-5">
+          <h2 id="about-title" className="section-title editorial-heading">
             <ScrollLine>Dos maneras de</ScrollLine>{" "}
             <ScrollLine second>vivir en Huancayo</ScrollLine>
           </h2>
-          <p className="section-copy mt-6 max-w-[40ch]" data-reveal-item>
+          <p className="section-copy editorial-copy max-w-[40ch]" data-reveal-item>
             En Don Quisho ofrecemos habitaciones amobladas con baño propio y departamentos con servicios independientes. Conoce lo que incluye cada residencial.
           </p>
         </div>
@@ -113,40 +108,40 @@ function Introduction() {
 
 function Residences() {
   return (
-    <section id="residenciales" tabIndex={-1} aria-labelledby="residences-title" className="residences-rule">
-      <div className="site-container section-spacing">
-        <h2 id="residences-title" className="eyebrow residences-label" data-reveal>Nuestras residenciales</h2>
-        <article id="habitaciones" aria-labelledby="habitaciones-title">
-          <ScrollScene className="rooms-layout">
-            <div className="rooms-visual">
-              <figure className="editorial-figure rooms-photo" data-reveal>
-                <div className="rooms-images" data-photo-mask>
-                  <div className="editorial-image rooms-facade">
-                    <ScrollPhoto variant="rooms">
-                      <Image src={photos.exterior.src} alt={photos.exterior.alt} fill sizes="(min-width: 1340px) 430px, (min-width: 900px) 36vw, 63vw" />
-                    </ScrollPhoto>
-                  </div>
-                  <div className="editorial-image rooms-interior">
-                    <Image src={photos.room.src} alt={photos.room.alt} fill sizes="(min-width: 1340px) 250px, (min-width: 900px) 20vw, 37vw" style={{ objectPosition: photos.room.position }} />
-                  </div>
-                </div>
-                <figcaption>Fachada e interior de la residencial de habitaciones</figcaption>
-              </figure>
-            </div>
-            <div className="rooms-copy" data-reveal>
-              <h3 id="habitaciones-title" className="section-title" data-reveal-item>Habitaciones</h3>
-              <p className="section-copy mt-4" data-reveal-item>Espacios adecuados para estudiantes, trabajadores independientes y ejecutivos.</p>
-              <ul className="amenities" data-reveal>
-                {rooms.map((label) => <li key={label} data-reveal-item data-reveal-soft>{label}</li>)}
-              </ul>
-              <div className="property-actions" data-reveal-item>
-                <a href={whatsappLink("rooms")} className="button button-primary inline-flex">Consultar por habitaciones <ArrowUpRight size={17} aria-hidden="true" /></a>
-                <a href="#galeria" className="text-link">Ver fotos <ArrowDown size={16} aria-hidden="true" /></a>
+    <section id="residenciales" tabIndex={-1} aria-labelledby="residences-title">
+      <div className="residences-heading">
+        <h2 id="residences-title" className="site-container eyebrow" data-reveal>Nuestras residenciales</h2>
+      </div>
+      <article id="habitaciones" aria-labelledby="habitaciones-title" className="residence-band residence-rooms">
+        <ScrollScene className="site-container rooms-layout">
+          <figure className="editorial-figure rooms-photo" data-reveal>
+            <div className="rooms-images" data-photo-mask>
+              <div className="editorial-image rooms-facade">
+                <ScrollPhoto variant="rooms">
+                  <Image src={photos.exterior.src} alt={photos.exterior.alt} fill sizes="(min-width: 1340px) 430px, (min-width: 900px) 36vw, 63vw" />
+                </ScrollPhoto>
+              </div>
+              <div className="editorial-image rooms-interior">
+                <Image src={photos.room.src} alt={photos.room.alt} fill sizes="(min-width: 1340px) 250px, (min-width: 900px) 20vw, 37vw" style={{ objectPosition: photos.room.position }} />
               </div>
             </div>
-          </ScrollScene>
-        </article>
-        <article id="departamentos" aria-labelledby="departamentos-title" className="apartments-layout">
+            <figcaption>Fachada e interior de la residencial de habitaciones</figcaption>
+          </figure>
+          <div className="rooms-copy" data-reveal>
+            <h3 id="habitaciones-title" className="section-title" data-reveal-item>Habitaciones</h3>
+            <p className="section-copy editorial-copy" data-reveal-item>Espacios adecuados para estudiantes, trabajadores independientes y ejecutivos.</p>
+            <ul className="amenities" data-reveal>
+              {rooms.map((label) => <li key={label} data-reveal-item data-reveal-soft>{label}</li>)}
+            </ul>
+            <div className="property-actions" data-reveal-item>
+              <a href={whatsappLink("rooms")} className="button button-primary inline-flex">Consultar por habitaciones <ArrowUpRight size={17} aria-hidden="true" /></a>
+              <a href="#galeria" className="text-link">Ver fotos <ArrowDown size={16} aria-hidden="true" /></a>
+            </div>
+          </div>
+        </ScrollScene>
+      </article>
+      <article id="departamentos" aria-labelledby="departamentos-title" className="residence-band residence-apartments">
+        <div className="site-container apartments-layout">
           <ScrollScene className="apartments-photo">
             <figure className="editorial-figure" data-reveal>
               <div className="editorial-image" data-photo-mask>
@@ -166,8 +161,8 @@ function Residences() {
               <a href={whatsappLink("apartments")} className="button button-primary inline-flex">Consultar por departamentos <ArrowUpRight size={17} aria-hidden="true" /></a>
             </div>
           </div>
-        </article>
-      </div>
+        </div>
+      </article>
     </section>
   );
 }
@@ -178,30 +173,9 @@ function Gallery() {
       <div className="site-container">
         <div className="gallery-heading" data-reveal>
           <p className="eyebrow" data-reveal-item>Galería fotográfica</p>
-          <h2 id="gallery-title" className="section-title mt-5" data-reveal-item>Dentro de la residencial<br className="hidden md:block" /> de habitaciones</h2>
+          <h2 id="gallery-title" className="section-title editorial-heading" data-reveal-item>Dentro de la residencial<br className="hidden md:block" /> de habitaciones</h2>
         </div>
         <PhotoGallery photos={[photos.room, photos.exterior, photos.bath, photos.entry, photos.desk, photos.study]} />
-      </div>
-    </section>
-  );
-}
-
-function Location() {
-  return (
-    <section id="ubicacion" tabIndex={-1} aria-labelledby="location-title" className="site-container section-spacing location-layout">
-      <div data-reveal>
-        <p className="eyebrow flex items-center gap-2" data-reveal-item><MapPin aria-hidden="true" size={16} /> Ubicación general</p>
-        <h2 id="location-title" className="section-title mt-5" data-reveal-item>En Huancayo</h2>
-        <div className="location-address" data-reveal-item>
-          <p className="eyebrow">Dirección de contacto</p>
-          <address>{contact.address}</address>
-        </div>
-      </div>
-      <div data-reveal>
-        <p className="section-copy mb-4" data-reveal-item>Referencias cerca de la residencial de habitaciones</p>
-        <ul className="landmarks" aria-label="Puntos de referencia cercanos" data-reveal-item>
-          {landmarks.map((label) => <li key={label}>{label}</li>)}
-        </ul>
       </div>
     </section>
   );
@@ -213,9 +187,9 @@ function Contact() {
       <div className="site-container contact-layout">
         <div className="contact-intro" data-reveal>
           <p className="eyebrow" data-reveal-item>Contacto</p>
-          <h2 id="contact-title" className="section-title mt-5" data-reveal-item>Consulta<br className="hidden sm:block" /> disponibilidad</h2>
-          <p className="contact-copy mt-5" data-reveal-item>Conversemos sobre la habitación o el departamento que buscas en Huancayo.</p>
-          <div className="mt-6" data-reveal-item>
+          <h2 id="contact-title" className="section-title editorial-heading" data-reveal-item>Consulta<br className="hidden sm:block" /> disponibilidad</h2>
+          <p className="contact-copy editorial-copy" data-reveal-item>Conversemos sobre la habitación o el departamento que buscas en Huancayo.</p>
+          <div className="editorial-action" data-reveal-item>
             <a href={whatsappLink()} className="button button-dark inline-flex">
               <MessageCircle aria-hidden="true" size={17} /> Escribir por WhatsApp <ArrowUpRight aria-hidden="true" size={17} />
             </a>
@@ -229,7 +203,7 @@ function Contact() {
         </div>
         <section id="visitas" aria-labelledby="visits-title" className="visits" data-reveal>
           <h3 id="visits-title" className="visits-title" data-reveal-item>Visitas previa coordinación</h3>
-          <p className="contact-copy mt-4" data-reveal-item>Las visitas a habitaciones y departamentos se realizan previa coordinación por llamada o WhatsApp.</p>
+          <p className="contact-copy editorial-copy" data-reveal-item>Las visitas a habitaciones y departamentos se realizan previa coordinación por llamada o WhatsApp.</p>
           <dl className="visit-hours" data-reveal-item>
             {contact.visitHours.map(({ day, intervals }) => (
               <div key={day}>
@@ -255,7 +229,7 @@ export default function Home() {
         <Introduction />
         <Residences />
         <Gallery />
-        <Location />
+        <ContactLocation />
         <Contact />
       </main>
       <SiteFooter navigation={navigation} />

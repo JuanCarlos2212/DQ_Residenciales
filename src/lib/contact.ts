@@ -4,6 +4,11 @@ const override = process.env.NEXT_PUBLIC_WHATSAPP_NUMBER?.trim().replace(/^\+/, 
 const whatsappNumber = override && /^[1-9]\d{7,14}$/.test(override) ? override : internationalPhone;
 const email = "donquisho_informes@gmail.com";
 
+export const propertyLocations = {
+  apartments: { label: "Departamentos", address: "Pje. San Antonio 241, Huancayo 12001, Perú" },
+  rooms: { label: "Habitaciones", address: "José Olaya 319, Huancayo, Junín, Perú" },
+};
+
 const inquiries = {
   general: "Hola, estoy interesado en conocer la disponibilidad de habitaciones o departamentos en Don Quisho Residencial.",
   rooms: "Hola, quisiera consultar por la disponibilidad de habitaciones en Don Quisho Residencial.",
@@ -17,7 +22,7 @@ export const contact = {
   email,
   emailHref: `mailto:${email}`,
   facebook: "https://www.facebook.com/profile.php?id=100082016834044",
-  address: "Pje. San Antonio 241, Huancayo 12001, Perú.",
+  address: `${propertyLocations.apartments.address}.`,
   visitHours: [
     { day: "Lunes a viernes", intervals: ["8:00 a. m. – 1:00 p. m.", "3:00 p. m. – 5:45 p. m."] },
     { day: "Sábados", intervals: ["8:00 a. m. – 1:00 p. m."] },
@@ -26,4 +31,10 @@ export const contact = {
 
 export function whatsappLink(inquiry: keyof typeof inquiries = "general") {
   return `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(inquiries[inquiry])}`;
+}
+
+export function propertyVisitLink(property: keyof typeof propertyLocations) {
+  const { label, address } = propertyLocations[property];
+  const message = `Hola, quisiera coordinar una visita a la residencial de ${label.toLowerCase()} de Don Quisho, en ${address}.`;
+  return `https://wa.me/${internationalPhone}?text=${encodeURIComponent(message)}`;
 }

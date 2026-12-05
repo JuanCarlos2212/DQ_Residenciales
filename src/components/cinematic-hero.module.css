@@ -1,20 +1,21 @@
 .aperture {
-  background: radial-gradient(ellipse at 69% 30%, #505c64 0%, #292d39 48%, #171721 84%);
+  background: radial-gradient(ellipse at 69% 30%, var(--dq-slate) 0%, var(--dq-raised) 48%, var(--dq-dark) 84%);
 }
 
-.brandMoment { display: none; }
-
 @media (prefers-reduced-motion: no-preference) {
+  .intro, .navbar, .floating {
+    --line-duration: 0.65s;
+    --second-line-delay: 0.2s;
+    --opening-delay: calc(var(--second-line-delay) + var(--line-duration) + 0.08s);
+    --opening-duration: 0.98s;
+    --interface-start: calc(var(--opening-delay) + var(--opening-duration));
+    --interface-duration: 0.54s;
+  }
+
   .intro {
     --aperture-start: inset(26% 33% 24% 33% round 0.4rem);
-    --opening-delay: 0.43s;
-    --opening-duration: 1.77s;
     --camera-start: 1.1;
-    --line-first: 0.93s;
-    --line-second: 1.17s;
-    --line-duration: 1.04s;
-    --interface-duration: 0.68s;
-    --cinema-ease: cubic-bezier(0.68, 0.03, 0.19, 1);
+    --cinema-ease: cubic-bezier(0.55, 0.04, 0.21, 1);
   }
 
   .aperture { animation: open-aperture var(--opening-duration) var(--cinema-ease) var(--opening-delay) backwards; }
@@ -24,39 +25,19 @@
     animation: settle-camera var(--opening-duration) cubic-bezier(0.2, 0.68, 0.32, 1) var(--opening-delay) backwards;
   }
 
-  .brandMoment {
-    position: absolute;
-    z-index: 2;
-    inset: 0;
-    display: grid;
-    place-items: center;
-    pointer-events: none;
-    opacity: 0;
-    animation: show-isotype 0.96s ease both;
-  }
-
-  .isotype {
-    --isotype-width: clamp(4.4rem, 8vw, 7rem);
-    display: block;
-    width: var(--isotype-width);
-    height: calc(var(--isotype-width) * 1210 / 1316);
-    overflow: clip;
-  }
-
-  .isotype img { width: 100%; height: auto; }
-
-  .line { animation: reveal-line var(--line-duration) cubic-bezier(0.18, 0.74, 0.28, 1) var(--line-first) backwards; }
-  .secondLine { animation-delay: var(--line-second); }
+  .line { animation: reveal-line var(--line-duration) cubic-bezier(0.18, 0.74, 0.28, 1) backwards; }
+  .secondLine { animation-delay: var(--second-line-delay); }
 
   .interface { animation: settle-interface var(--interface-duration) var(--ease-out) var(--reveal-at) backwards; }
-  .location { --reveal-at: 0.86s; }
-  .copy { --reveal-at: 1.62s; }
-  .explore { --reveal-at: 1.82s; }
-  .whatsapp { --reveal-at: 1.94s; }
-  .meta { --reveal-at: 2.1s; }
+  .location, .copy { --reveal-at: var(--interface-start); }
+  .explore { --reveal-at: calc(var(--interface-start) + 0.12s); }
+  .whatsapp { --reveal-at: calc(var(--interface-start) + 0.22s); }
+  .meta { --reveal-at: calc(var(--interface-start) + 0.36s); }
 
-  .navbar, .floating { animation: settle-navigation 0.68s var(--ease-out) 1.87s backwards; }
-  .floating { animation-delay: 2.03s; }
+  .navbar, .floating {
+    animation: settle-navigation var(--interface-duration) var(--ease-out) calc(var(--interface-start) + 0.28s) backwards;
+  }
+  .floating { animation-delay: calc(var(--interface-start) + 0.36s); }
 
   .intro:focus-within :is(.aperture, .camera, .line, .interface),
   .navbar:focus-within,
@@ -66,27 +47,18 @@
     clip-path: none !important;
   }
 
-  .intro:focus-within .brandMoment { visibility: hidden; }
-
   @media (max-width: 47.999rem) {
-    .intro {
-      --aperture-start: inset(11% 20% 60% 20% round 0.3rem);
-      --opening-delay: 0.35s;
-      --opening-duration: 1.55s;
-      --camera-start: 1.05;
-      --line-first: 0.77s;
-      --line-second: 0.97s;
-      --line-duration: 0.87s;
-      --interface-duration: 0.61s;
+    .intro, .navbar, .floating {
+      --line-duration: 0.53s;
+      --second-line-delay: 0.15s;
+      --opening-duration: 0.77s;
+      --interface-duration: 0.46s;
     }
 
-    .brandMoment { animation-duration: 0.78s; }
-    .copy { --reveal-at: 1.44s; }
-    .explore { --reveal-at: 1.63s; }
-    .whatsapp { --reveal-at: 1.77s; }
-    .meta { --reveal-at: 1.9s; }
-    .navbar { animation-delay: 1.67s; }
-    .floating { animation-delay: 1.83s; }
+    .intro {
+      --aperture-start: inset(6% 10% 52% 10% round 0.25rem);
+      --camera-start: 1.035;
+    }
   }
 }
 
@@ -99,12 +71,6 @@
 @keyframes settle-camera {
   from { transform: scale(var(--camera-start)); }
   to { transform: scale(1); }
-}
-
-@keyframes show-isotype {
-  0% { opacity: 0; transform: scale(0.91); }
-  30%, 57% { opacity: 1; }
-  100% { opacity: 0; transform: scale(1.045); }
 }
 
 @keyframes reveal-line {

@@ -19,11 +19,6 @@ export function CinematicHero({ photo, alt, caption, whatsappHref }: {
           </div>
         </div>
       </div>
-      <div className={styles.brandMoment} aria-hidden="true">
-        <span className={styles.isotype}>
-          <Image src="/branding/Logo_Blanco.png" alt="" width={1316} height={1598} loading="eager" unoptimized />
-        </span>
-      </div>
       <div className="site-container hero-inner">
         <div className="hero-content">
           <p className={`eyebrow hero-location ${styles.interface} ${styles.location}`}>Huancayo, Perú</p>
