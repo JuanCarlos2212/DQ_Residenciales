@@ -833,15 +833,7 @@ html:has(.lightbox[open]) {
   }
 
   .site-header details[open] .mobile-panel { animation: panel-enter 420ms var(--ease-out) both; }
-  .hero-picture { animation: hero-picture-enter 2.15s var(--ease-out) both; }
-  .hero-location { animation: hero-rise 850ms var(--ease-out) 120ms both; }
-  .hero-line > span { animation: hero-line-enter 1.05s var(--ease-out) 240ms both; }
-  .hero-line-accent > span { animation-delay: 450ms; }
-  .hero-copy { animation: hero-rise 900ms var(--ease-out) 740ms both; }
-  .hero-actions > a { animation: hero-rise 880ms var(--ease-out) 900ms both; }
-  .hero-actions > a + a { animation-delay: 1060ms; }
-  .hero-actions > a:focus-visible { animation: none; }
-  .scroll-icon svg { animation: scroll-hint 2.4s ease-in-out 1.2s infinite; }
+  .scroll-icon svg { animation: scroll-hint 2.4s ease-in-out 2.76s infinite; }
   .scroll-link:is(:hover, :focus-visible) .scroll-icon svg { animation-play-state: paused; }
 
   .lightbox {
@@ -904,21 +896,6 @@ html:has(.lightbox[open]) {
 @keyframes scroll-hint {
   0%, 25%, 100% { transform: translateY(0); }
   64% { transform: translateY(4px); }
-}
-
-@keyframes hero-picture-enter {
-  from { opacity: 0.45; transform: scale(1.035); }
-  to { opacity: 1; transform: scale(1); }
-}
-
-@keyframes hero-line-enter {
-  from { opacity: 0.25; transform: translateY(105%); }
-  to { opacity: 1; transform: translateY(0); }
-}
-
-@keyframes hero-rise {
-  from { opacity: 0; transform: translateY(0.9rem); }
-  to { opacity: 1; transform: translateY(0); }
 }
 
 @media (prefers-reduced-motion: reduce) {

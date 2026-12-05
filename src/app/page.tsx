@@ -1,5 +1,8 @@
-import { ArrowDown, ArrowDownRight, ArrowUpRight, Mail, MapPin, MessageCircle, Phone, Share2 } from "lucide-react";
+import { ArrowDown, ArrowUpRight, Mail, MapPin, MessageCircle, Phone, Share2 } from "lucide-react";
 import Image from "next/image";
+import apartmentFacade from "../../public/images/departaments/dq1.png";
+import { CinematicHero } from "@/components/cinematic-hero";
+import cinematicStyles from "@/components/cinematic-hero.module.css";
 import { EditorialMotion } from "@/components/editorial-motion";
 import { HeaderChrome } from "@/components/header-chrome";
 import { MobileMenu } from "@/components/mobile-menu";
@@ -62,7 +65,7 @@ function NavigationLinks() {
 function Header() {
   return (
     <HeaderChrome>
-      <div className="site-container header-row">
+      <div className={`site-container header-row ${cinematicStyles.navbar}`}>
         <Brand />
         <nav aria-label="Navegación principal" className="hidden md:block">
           <ul className="flex items-center gap-8 lg:gap-10"><NavigationLinks /></ul>
@@ -78,39 +81,6 @@ function Header() {
         </MobileMenu>
       </div>
     </HeaderChrome>
-  );
-}
-
-function Hero() {
-  return (
-    <section id="inicio" aria-labelledby="hero-title" className="hero" tabIndex={-1}>
-      <div className="hero-art">
-        <Image src={photos.apartments.src} alt="" fill sizes="320px" className="hero-atmosphere" />
-        <div className="hero-parallax" data-hero-parallax>
-          <div className="hero-picture">
-            <Image src={photos.apartments.src} alt={photos.apartments.alt} fill preload sizes="(min-width: 768px) min(100vw, 134svh), 100vw" />
-          </div>
-        </div>
-      </div>
-      <div className="site-container hero-inner">
-        <div className="hero-content">
-          <p className="eyebrow hero-location">Huancayo, Perú</p>
-          <h1 id="hero-title" className="hero-title">
-            <span className="hero-line"><span>Don Quisho</span></span>{" "}
-            <span className="hero-line hero-line-accent"><span>Residencial</span></span>
-          </h1>
-          <p className="hero-copy">Habitaciones amobladas y departamentos en Huancayo.</p>
-          <div className="hero-actions">
-            <a href="#residenciales" className="button button-primary inline-flex">Ver residenciales <ArrowDownRight aria-hidden="true" size={18} /></a>
-            <a href={whatsappLink()} className="button button-outline inline-flex">WhatsApp <MessageCircle aria-hidden="true" size={17} /></a>
-          </div>
-        </div>
-        <div className="hero-meta">
-          <a href="#presentacion" className="scroll-link"><span className="scroll-icon"><ArrowDown size={16} aria-hidden="true" /></span> Explorar</a>
-          <p>{photos.apartments.caption}</p>
-        </div>
-      </div>
-    </section>
   );
 }
 
@@ -281,7 +251,7 @@ export default function Home() {
       <a href="#contenido" className="skip-link">Saltar al contenido</a>
       <Header />
       <main id="contenido" tabIndex={-1}>
-        <Hero />
+        <CinematicHero photo={apartmentFacade} alt={photos.apartments.alt} caption={photos.apartments.caption} whatsappHref={whatsappLink()} />
         <Introduction />
         <Residences />
         <Gallery />
@@ -289,7 +259,7 @@ export default function Home() {
         <Contact />
       </main>
       <SiteFooter navigation={navigation} />
-      <a href={whatsappLink()} className="floating-whatsapp" aria-label="Abrir WhatsApp de Don Quisho Residencial" title="Abrir WhatsApp">
+      <a href={whatsappLink()} className={`floating-whatsapp ${cinematicStyles.floating}`} aria-label="Abrir WhatsApp de Don Quisho Residencial" title="Abrir WhatsApp">
         <span className="floating-whatsapp-icon" aria-hidden="true">
           <MessageCircle size={25} />
           <Phone size={11} />
